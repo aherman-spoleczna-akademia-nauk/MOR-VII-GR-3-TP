@@ -26,4 +26,12 @@
     <Folder Include="Queries\" />
   </ItemGroup>
 
+  <!-- Projekt frontendowy (React/Vite) nie jest częścią kompilacji API -->
+  <ItemGroup>
+    <Compile Remove="frontend\**" />
+    <Content Remove="frontend\**" />
+    <EmbeddedResource Remove="frontend\**" />
+    <None Remove="frontend\**" />
+  </ItemGroup>
+
 </Project>
