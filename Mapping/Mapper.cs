@@ -43,4 +43,18 @@ public static class Mapper
             Photos = product.Photos!.Select(p => p.Url).ToList()
         };
     }
+
+    public static ProductPromoDto MapProductPromo(this Product product)
+    {
+        return new ProductPromoDto
+        {
+            Id = product.Id,
+            CategoryName = product.Category!.CategoryName,
+            BrandName = product.Brand!.BrandName,
+            Title = product.Title,
+            StandardPrice = product.StandardPrice,
+            PromotionPrice = product.PromotionPrice!.Value,
+            PhotoUrl = product.Photos!.FirstOrDefault()!.Url
+        };
+    }
 }
